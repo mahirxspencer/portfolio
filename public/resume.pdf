@@ -1,0 +1,93 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 4 0 R >> >> /Contents 5 0 R >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+5 0 obj
+<< /Length 2253 >>
+stream
+BT
+/F1 18 Tf
+50 740 Td
+(Md Mahir Hossain) Tj
+/F1 10 Tf
+0 -18 Td
+(Denver, CO | mahirusa03@gmail.com | linkedin.com/in/mahirhossain | github.com/mahirxspencer) Tj
+0 -25 Td
+/F1 12 Tf
+(EDUCATION & PEDIGREE) Tj
+/F1 10 Tf
+0 -15 Td
+(Stony Brook University - B.S. in Computer Science & Applied Mathematics and Statistics) Tj
+0 -12 Td
+(Magna Cum Laude | GPA: 3.78 / 4.00 | Dean's List 8/8 Semesters | Specialization in AI & Data Science) Tj
+0 -12 Td
+(BASTA Google Code2Career - 10-Week Systems & DSA Mentorship with Google SWE) Tj
+0 -20 Td
+/F1 12 Tf
+(WORK EXPERIENCE) Tj
+/F1 10 Tf
+0 -15 Td
+(KPMG LLP - Software Development Engineer - Oct 2026 - Present) Tj
+0 -12 Td
+(- Founding member of rapid-deployment AI engineering pod in Tax Transformation & Tech.) Tj
+0 -12 Td
+(- Architecting resilient automation workflows and internal developer tooling.) Tj
+0 -15 Td
+(COOP Careers & NYU SPS - Data & Analytics Fellow - Aug 2026 - Dec 2026) Tj
+0 -12 Td
+(- 200+ hours advanced SQL querying, relational database modeling, and KPI dashboarding.) Tj
+0 -15 Td
+(Tech Incubator at Queens College - Web & App Development Intern - Jul 2025 - Aug 2025) Tj
+0 -12 Td
+(- Architected modular Python OSINT data pipeline; reduced manual research time by 40%.) Tj
+0 -15 Td
+(Stony Brook University Robotics Team - AI & LLM Developer - Jan 2024 - Jun 2024) Tj
+0 -12 Td
+(- Fine-tuned open-source 7B LLaMA-2 using 4-bit QLoRA, reducing GPU VRAM by 75%.) Tj
+0 -20 Td
+/F1 12 Tf
+(FEATURED PROJECTS) Tj
+/F1 10 Tf
+0 -15 Td
+(Political Voter Analysis & ETL Platform - 2.5M+ records, 3000+ jurisdictions, MongoDB, D3.js) Tj
+0 -12 Td
+(Market Trend & Financial ML Pipeline - Leak-free expanding-window time-series classification) Tj
+0 -12 Td
+(Multi-Threaded TCP Game Server in C - POSIX threads, custom binary protocol, 0 Valgrind leaks) Tj
+0 -12 Td
+(Reddit-Style Community Forum Platform - Linear-time comment threading algorithm, Jest test suite) Tj
+0 -20 Td
+/F1 12 Tf
+(TECHNICAL SKILLS) Tj
+/F1 10 Tf
+0 -15 Td
+(Languages: Python, Java, JavaScript, TypeScript, C, SQL, R, MATLAB, HTML/CSS, Bash) Tj
+0 -12 Td
+(AI & Data: LLaMA-2 Fine-Tuning, 4-bit QLoRA, scikit-learn, pandas, NumPy, ETL Pipelines) Tj
+0 -12 Td
+(Systems: Linux CLI, Docker, POSIX Threads, TCP/IP Sockets, Valgrind, GDB, Git, Jest) Tj
+ET
+endstream
+endobj
+xref
+0 6
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000228 00000 n 
+0000000301 00000 n 
+trailer
+<< /Size 6 /Root 1 0 R >>
+startxref
+2604
+%%EOF
