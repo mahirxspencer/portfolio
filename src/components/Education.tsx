@@ -53,8 +53,8 @@ export function Education() {
                   )}
 
                   {edu.honors && (
-                    <div className="inline-flex items-center gap-1.5 text-xs font-mono text-amber-300 bg-amber-950/20 px-2 py-0.5 rounded border border-amber-800/40 mt-1">
-                      <Award className="w-3.5 h-3.5 text-amber-400" />
+                    <div className="inline-flex items-start gap-1.5 max-w-full text-xs font-mono leading-5 text-amber-300 bg-amber-950/20 px-2.5 py-1 rounded border border-amber-800/40 mt-1">
+                      <Award className="w-3.5 h-3.5 text-amber-400 shrink-0 mt-[3px]" />
                       <span>{edu.honors}</span>
                     </div>
                   )}

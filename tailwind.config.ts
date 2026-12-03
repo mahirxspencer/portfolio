@@ -50,6 +50,13 @@ const config: Config = {
           800: "rgb(var(--cyan-800) / <alpha-value>)",
           950: "rgb(var(--cyan-950) / <alpha-value>)",
         },
+        amber: {
+          300: "rgb(var(--amber-300) / <alpha-value>)",
+          400: "rgb(var(--amber-400) / <alpha-value>)",
+          500: "rgb(var(--amber-500) / <alpha-value>)",
+          800: "rgb(var(--amber-800) / <alpha-value>)",
+          950: "rgb(var(--amber-950) / <alpha-value>)",
+        },
         "accent-ink": "rgb(var(--accent-ink) / <alpha-value>)",
         accent: {
           emerald: "#10b981",

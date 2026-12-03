@@ -43,6 +43,12 @@
   --cyan-800: 21 94 117;
   --cyan-950: 8 51 68;
 
+  --amber-300: 252 211 77;
+  --amber-400: 251 191 36;
+  --amber-500: 245 158 11;
+  --amber-800: 146 64 14;
+  --amber-950: 69 26 3;
+
   --font-sans: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
 }
@@ -82,6 +88,12 @@ html.light {
   --cyan-500: 6 182 212;
   --cyan-800: 8 145 178;
   --cyan-950: 6 182 212;
+
+  --amber-300: 146 64 14; /* honors text */
+  --amber-400: 180 83 9; /* award icon + labels */
+  --amber-500: 245 158 11; /* still a solid accent surface */
+  --amber-800: 217 119 6; /* borders, used at low opacity */
+  --amber-950: 245 158 11; /* only ever used at low opacity as a tint */
 }
 
 html {
