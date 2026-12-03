@@ -67,7 +67,12 @@ export default function RootLayout({
               (function() {
                 try {
                   var saved = localStorage.getItem('mahir-portfolio-theme');
-                  if (saved === 'light') {
+                  var prefersLight = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
+                  // Saved choice wins; otherwise follow the OS, defaulting to dark.
+                  var theme = (saved === 'light' || saved === 'dark')
+                    ? saved
+                    : (prefersLight ? 'light' : 'dark');
+                  if (theme === 'light') {
                     document.documentElement.classList.add('light');
                     document.documentElement.classList.remove('dark');
                   } else {

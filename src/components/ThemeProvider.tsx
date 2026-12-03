@@ -17,14 +17,18 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
-    // Check saved theme or default to dark
+    // Saved choice wins; otherwise follow the OS preference, defaulting to dark.
     const saved = localStorage.getItem("mahir-portfolio-theme") as Theme | null;
     if (saved === "light" || saved === "dark") {
       setThemeState(saved);
       applyTheme(saved);
     } else {
-      setThemeState("dark");
-      applyTheme("dark");
+      const prefersLight =
+        typeof window !== "undefined" &&
+        window.matchMedia?.("(prefers-color-scheme: light)").matches;
+      const initial: Theme = prefersLight ? "light" : "dark";
+      setThemeState(initial);
+      applyTheme(initial);
     }
     setMounted(true);
   }, []);
