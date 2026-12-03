@@ -11,19 +11,46 @@ const config: Config = {
     extend: {
       colors: {
         background: {
-          DEFAULT: "var(--background)",
-          card: "var(--card-bg)",
-          elevated: "var(--elevated-bg)",
+          DEFAULT: "rgb(var(--background) / <alpha-value>)",
+          card: "rgb(var(--card-bg) / <alpha-value>)",
+          elevated: "rgb(var(--elevated-bg) / <alpha-value>)",
         },
         foreground: {
-          DEFAULT: "var(--foreground)",
-          muted: "var(--foreground-muted)",
-          subtle: "var(--foreground-subtle)",
+          DEFAULT: "rgb(var(--foreground) / <alpha-value>)",
+          muted: "rgb(var(--foreground-muted) / <alpha-value>)",
+          subtle: "rgb(var(--foreground-subtle) / <alpha-value>)",
         },
         border: {
-          DEFAULT: "var(--border-color)",
-          subtle: "var(--border-subtle)",
+          DEFAULT: "rgb(var(--border-color) / <alpha-value>)",
+          subtle: "rgb(var(--border-subtle) / <alpha-value>)",
         },
+        // Theme-aware scales: same class names, inverted meaning under html.light.
+        zinc: {
+          50: "rgb(var(--zinc-50) / <alpha-value>)",
+          100: "rgb(var(--zinc-100) / <alpha-value>)",
+          200: "rgb(var(--zinc-200) / <alpha-value>)",
+          300: "rgb(var(--zinc-300) / <alpha-value>)",
+          400: "rgb(var(--zinc-400) / <alpha-value>)",
+          500: "rgb(var(--zinc-500) / <alpha-value>)",
+          600: "rgb(var(--zinc-600) / <alpha-value>)",
+          700: "rgb(var(--zinc-700) / <alpha-value>)",
+          800: "rgb(var(--zinc-800) / <alpha-value>)",
+          900: "rgb(var(--zinc-900) / <alpha-value>)",
+          950: "rgb(var(--zinc-950) / <alpha-value>)",
+        },
+        emerald: {
+          300: "rgb(var(--emerald-300) / <alpha-value>)",
+          400: "rgb(var(--emerald-400) / <alpha-value>)",
+          500: "rgb(var(--emerald-500) / <alpha-value>)",
+          950: "rgb(var(--emerald-950) / <alpha-value>)",
+        },
+        cyan: {
+          400: "rgb(var(--cyan-400) / <alpha-value>)",
+          500: "rgb(var(--cyan-500) / <alpha-value>)",
+          800: "rgb(var(--cyan-800) / <alpha-value>)",
+          950: "rgb(var(--cyan-950) / <alpha-value>)",
+        },
+        "accent-ink": "rgb(var(--accent-ink) / <alpha-value>)",
         accent: {
           emerald: "#10b981",
           cyan: "#38bdf8",

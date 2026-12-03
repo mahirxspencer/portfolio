@@ -6,7 +6,7 @@ import { GraduationCap, Award, BookOpen, CheckCircle, MapPin, Calendar } from "l
 
 export function Education() {
   return (
-    <section id="education" className="py-16 md:py-24 border-b border-[#27272a]/60">
+    <section id="education" className="py-16 md:py-24 border-b border-zinc-800/60">
       <div className="max-w-6xl mx-auto px-4 sm:px-6">
         {/* Section Header */}
         <div className="space-y-2 mb-12">
@@ -25,7 +25,7 @@ export function Education() {
           {portfolioData.education.map((edu, idx) => (
             <div
               key={idx}
-              className="p-6 sm:p-7 rounded-lg border border-zinc-800 bg-[#111116] hover:border-zinc-700 transition-card space-y-4"
+              className="p-6 sm:p-7 rounded-lg border border-zinc-800 bg-background-card hover:border-zinc-700 transition-card space-y-4"
             >
               {/* Header row */}
               <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3 pb-4 border-b border-zinc-800/60">

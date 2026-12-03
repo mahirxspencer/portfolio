@@ -20,7 +20,7 @@ export function Skills() {
   };
 
   return (
-    <section id="skills" className="py-16 md:py-24 border-b border-[#27272a]/60">
+    <section id="skills" className="py-16 md:py-24 border-b border-zinc-800/60">
       <div className="max-w-6xl mx-auto px-4 sm:px-6">
         {/* Section Header */}
         <div className="space-y-2 mb-12">
@@ -40,7 +40,7 @@ export function Skills() {
           {portfolioData.skills.map((category, idx) => (
             <div
               key={category.title}
-              className="p-6 rounded-lg border border-zinc-800 bg-[#111116] hover:border-zinc-700 transition-card"
+              className="p-6 rounded-lg border border-zinc-800 bg-background-card hover:border-zinc-700 transition-card"
             >
               {/* Category Header */}
               <div className="flex items-center gap-2.5 pb-4 border-b border-zinc-800/60">

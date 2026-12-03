@@ -30,7 +30,7 @@ export function Projects() {
   });
 
   return (
-    <section id="projects" className="py-16 md:py-24 border-b border-[#27272a]/60">
+    <section id="projects" className="py-16 md:py-24 border-b border-zinc-800/60">
       <div className="max-w-6xl mx-auto px-4 sm:px-6">
         {/* Section Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
@@ -47,7 +47,7 @@ export function Projects() {
           </div>
 
           {/* Category Filter Tabs */}
-          <div className="flex flex-wrap items-center gap-1.5 p-1 rounded-lg border border-zinc-800 bg-[#111116] shrink-0 self-start md:self-end">
+          <div className="flex flex-wrap items-center gap-1.5 p-1 rounded-lg border border-zinc-800 bg-background-card shrink-0 self-start md:self-end">
             {categories.map((cat) => (
               <button
                 key={cat}
@@ -69,7 +69,7 @@ export function Projects() {
           {filteredProjects.map((project) => (
             <div
               key={project.id}
-              className="flex flex-col rounded-lg border border-zinc-800 bg-[#111116] hover:border-zinc-700 hover:bg-[#13131a] transition-card overflow-hidden group"
+              className="flex flex-col rounded-lg border border-zinc-800 bg-background-card hover:border-zinc-700 hover:bg-background-elevated transition-card overflow-hidden group"
             >
               {/* Card Header */}
               <div className="p-6 pb-4 border-b border-zinc-800/60 space-y-3">
@@ -189,7 +189,7 @@ export function Projects() {
 
             <button
               onClick={() => setShowLabProjects(!showLabProjects)}
-              className="text-xs font-mono text-zinc-400 hover:text-zinc-200 px-3 py-1.5 rounded border border-zinc-800 bg-[#111116] transition-colors"
+              className="text-xs font-mono text-zinc-400 hover:text-zinc-200 px-3 py-1.5 rounded border border-zinc-800 bg-background-card transition-colors"
             >
               {showLabProjects ? "Hide Lab Prototypes" : "View Lab Prototypes (3)"}
             </button>
@@ -200,7 +200,7 @@ export function Projects() {
               {portfolioData.inProgressProjects.map((labProj) => (
                 <div
                   key={labProj.id}
-                  className="p-5 rounded-lg border border-zinc-800/80 bg-[#101016] space-y-3"
+                  className="p-5 rounded-lg border border-zinc-800/80 bg-background-card space-y-3"
                 >
                   <div className="flex items-center justify-between gap-2">
                     <span className="px-2 py-0.5 rounded text-[10px] font-mono bg-cyan-950/30 text-cyan-400 border border-cyan-800/40">

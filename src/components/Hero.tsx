@@ -28,7 +28,7 @@ export function Hero() {
   };
 
   return (
-    <section className="relative pt-12 pb-16 md:pt-20 md:pb-24 overflow-hidden border-b border-[#27272a]/60">
+    <section className="relative pt-12 pb-16 md:pt-20 md:pb-24 overflow-hidden border-b border-zinc-800/60">
       {/* Background radial highlight */}
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[350px] bg-emerald-500/[0.04] blur-[120px] pointer-events-none rounded-full" />
 
@@ -148,7 +148,7 @@ export function Hero() {
             {portfolioData.hero.proofPills.map((pill, idx) => (
               <div
                 key={idx}
-                className="p-4 rounded-lg border border-zinc-800/90 bg-[#111116] hover:border-zinc-700 hover:bg-[#14141b] transition-card group relative"
+                className="p-4 rounded-lg border border-zinc-800/90 bg-background-card hover:border-zinc-700 hover:bg-background-elevated transition-card group relative"
               >
                 <div className="text-2xl font-bold font-mono text-zinc-100 group-hover:text-emerald-400 transition-colors">
                   {pill.metric}

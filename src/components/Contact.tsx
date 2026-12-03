@@ -26,7 +26,7 @@ export function Contact() {
   };
 
   return (
-    <section id="contact" className="py-16 md:py-24 border-b border-[#27272a]/60 bg-[#09090b]/50">
+    <section id="contact" className="py-16 md:py-24 border-b border-zinc-800/60 bg-background/50">
       <div className="max-w-6xl mx-auto px-4 sm:px-6">
         {/* Section Header */}
         <div className="space-y-2 mb-12">
@@ -44,7 +44,7 @@ export function Contact() {
         {/* Contact Cards Grid */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {/* Email Card (Primary) */}
-          <div className="p-6 rounded-lg border border-zinc-800 bg-[#111116] flex flex-col justify-between space-y-5 hover:border-zinc-700 transition-card group">
+          <div className="p-6 rounded-lg border border-zinc-800 bg-background-card flex flex-col justify-between space-y-5 hover:border-zinc-700 transition-card group">
             <div className="space-y-2">
               <div className="flex items-center justify-between">
                 <div className="p-2.5 rounded-md bg-zinc-900 border border-zinc-800 text-emerald-400">
@@ -97,7 +97,7 @@ export function Contact() {
           </div>
 
           {/* LinkedIn Card */}
-          <div className="p-6 rounded-lg border border-zinc-800 bg-[#111116] flex flex-col justify-between space-y-5 hover:border-zinc-700 transition-card group">
+          <div className="p-6 rounded-lg border border-zinc-800 bg-background-card flex flex-col justify-between space-y-5 hover:border-zinc-700 transition-card group">
             <div className="space-y-2">
               <div className="flex items-center justify-between">
                 <div className="p-2.5 rounded-md bg-zinc-900 border border-zinc-800 text-cyan-400">
@@ -132,7 +132,7 @@ export function Contact() {
           </div>
 
           {/* GitHub Card */}
-          <div className="p-6 rounded-lg border border-zinc-800 bg-[#111116] flex flex-col justify-between space-y-5 hover:border-zinc-700 transition-card group">
+          <div className="p-6 rounded-lg border border-zinc-800 bg-background-card flex flex-col justify-between space-y-5 hover:border-zinc-700 transition-card group">
             <div className="space-y-2">
               <div className="flex items-center justify-between">
                 <div className="p-2.5 rounded-md bg-zinc-900 border border-zinc-800 text-emerald-400">
@@ -168,7 +168,7 @@ export function Contact() {
         </div>
 
         {/* Privacy & Location Notice Bar */}
-        <div className="mt-8 p-4 rounded-lg border border-zinc-800/80 bg-[#0d0d12] flex flex-col sm:flex-row items-center justify-between gap-3 text-xs font-mono text-zinc-400">
+        <div className="mt-8 p-4 rounded-lg border border-zinc-800/80 bg-background-card flex flex-col sm:flex-row items-center justify-between gap-3 text-xs font-mono text-zinc-400">
           <div className="flex items-center gap-2">
             <ShieldCheck className="w-4 h-4 text-emerald-400" />
             <span>Privacy Guardrail: Public contact is strictly gated via email and verified profiles. No personal phone or street address published.</span>

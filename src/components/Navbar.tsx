@@ -36,7 +36,7 @@ export function Navbar() {
   ];
 
   return (
-    <header className="sticky top-0 z-50 w-full border-b border-[#27272a]/60 bg-[#09090b]/80 backdrop-blur-md transition-colors duration-200">
+    <header className="sticky top-0 z-50 w-full border-b border-zinc-800/60 bg-background/80 backdrop-blur-md transition-colors duration-200">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
         {/* Brand / Logo */}
         <Link 
@@ -138,7 +138,7 @@ export function Navbar() {
 
       {/* Mobile Drawer */}
       {mobileMenuOpen && (
-        <div className="md:hidden border-b border-zinc-800 bg-[#09090b] px-4 py-4 space-y-3">
+        <div className="md:hidden border-b border-zinc-800 bg-background px-4 py-4 space-y-3">
           <div className="flex flex-col space-y-2">
             {navLinks.map((link) => (
               <a
@@ -176,7 +176,7 @@ export function Navbar() {
               href={portfolioData.personal.resumeUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="w-full flex items-center justify-center gap-2 py-2 text-xs font-medium rounded bg-emerald-500 text-zinc-950 font-mono font-semibold"
+              className="w-full flex items-center justify-center gap-2 py-2 text-xs font-medium rounded bg-emerald-500 text-accent-ink font-mono font-semibold"
             >
               <FileText className="w-3.5 h-3.5" />
               <span>Download Resume (/resume.pdf)</span>

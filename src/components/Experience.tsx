@@ -9,7 +9,7 @@ export function Experience() {
   const visibleExperiences = portfolioData.experiences.filter((exp) => exp.show !== false);
 
   return (
-    <section id="experience" className="py-16 md:py-24 border-b border-[#27272a]/60">
+    <section id="experience" className="py-16 md:py-24 border-b border-zinc-800/60">
       <div className="max-w-6xl mx-auto px-4 sm:px-6">
         {/* Section Header */}
         <div className="space-y-2 mb-12">
@@ -29,10 +29,10 @@ export function Experience() {
           {visibleExperiences.map((exp, idx) => (
             <div key={exp.id} className="relative group">
               {/* Timeline marker */}
-              <div className="absolute -left-[31px] sm:-left-[39px] top-1.5 h-4 w-4 rounded-full border-2 border-zinc-700 bg-[#09090b] group-hover:border-emerald-400 group-hover:bg-emerald-500 transition-colors" />
+              <div className="absolute -left-[31px] sm:-left-[39px] top-1.5 h-4 w-4 rounded-full border-2 border-zinc-700 bg-background group-hover:border-emerald-400 group-hover:bg-emerald-500 transition-colors" />
 
               {/* Card Container */}
-              <div className="p-6 rounded-lg border border-zinc-800 bg-[#111116] hover:border-zinc-700 hover:bg-[#131319] transition-card">
+              <div className="p-6 rounded-lg border border-zinc-800 bg-background-card hover:border-zinc-700 hover:bg-background-elevated transition-card">
                 {/* Header row: Company, Role, Badges, Dates */}
                 <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-2 pb-4 border-b border-zinc-800/60">
                   <div>

@@ -2,28 +2,86 @@
 @tailwind components;
 @tailwind utilities;
 
+/*
+ * Colours are stored as space-separated RGB channels so Tailwind opacity
+ * modifiers (bg-zinc-900/60) keep working. `html.light` overrides the same
+ * variables, which is what flips the entire site between the two themes.
+ */
 :root {
-  --background: #09090b;
-  --card-bg: #111116;
-  --elevated-bg: #181820;
-  --foreground: #fafafa;
-  --foreground-muted: #a1a1aa;
-  --foreground-subtle: #71717a;
-  --border-color: #27272a;
-  --border-subtle: #1f1f23;
+  color-scheme: dark;
+
+  --background: 9 9 11; /* #09090b */
+  --card-bg: 17 17 22; /* #111116 */
+  --elevated-bg: 24 24 32; /* #181820 */
+  --foreground: 250 250 250; /* #fafafa */
+  --foreground-muted: 161 161 170; /* #a1a1aa */
+  --foreground-subtle: 113 113 122; /* #71717a */
+  --border-color: 39 39 42; /* #27272a */
+  --border-subtle: 31 31 35; /* #1f1f23 */
+  --accent-ink: 2 44 34; /* text on a solid emerald surface */
+
+  /* zinc scale: dark surfaces + light ink */
+  --zinc-50: 250 250 250;
+  --zinc-100: 244 244 245;
+  --zinc-200: 228 228 231;
+  --zinc-300: 212 212 216;
+  --zinc-400: 161 161 170;
+  --zinc-500: 113 113 122;
+  --zinc-600: 82 82 91;
+  --zinc-700: 63 63 70;
+  --zinc-800: 39 39 42;
+  --zinc-900: 24 24 27;
+  --zinc-950: 9 9 11;
+
+  --emerald-300: 110 231 183;
+  --emerald-400: 52 211 153;
+  --emerald-500: 16 185 129;
+  --emerald-950: 2 44 34;
+
+  --cyan-400: 34 211 238;
+  --cyan-500: 6 182 212;
+  --cyan-800: 21 94 117;
+  --cyan-950: 8 51 68;
+
   --font-sans: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
 }
 
 html.light {
-  --background: #fafafa;
-  --card-bg: #ffffff;
-  --elevated-bg: #f4f4f5;
-  --foreground: #09090b;
-  --foreground-muted: #52525b;
-  --foreground-subtle: #71717a;
-  --border-color: #e4e4e7;
-  --border-subtle: #f4f4f5;
+  color-scheme: light;
+
+  --background: 250 250 250; /* #fafafa */
+  --card-bg: 255 255 255; /* #ffffff */
+  --elevated-bg: 244 244 245; /* #f4f4f5 */
+  --foreground: 9 9 11; /* #09090b */
+  --foreground-muted: 82 82 91; /* #52525b */
+  --foreground-subtle: 113 113 122; /* #71717a */
+  --border-color: 228 228 231; /* #e4e4e7 */
+  --border-subtle: 244 244 245; /* #f4f4f5 */
+
+  /* zinc scale inverted: same utility classes, light surfaces + dark ink */
+  --zinc-50: 9 9 11;
+  --zinc-100: 9 9 11;
+  --zinc-200: 24 24 27;
+  --zinc-300: 39 39 42;
+  --zinc-400: 82 82 91;
+  --zinc-500: 113 113 122;
+  --zinc-600: 161 161 170;
+  --zinc-700: 212 212 216;
+  --zinc-800: 228 228 231;
+  --zinc-900: 244 244 245;
+  --zinc-950: 250 250 250;
+
+  /* accents darken so they stay legible on a light surface */
+  --emerald-300: 4 120 87;
+  --emerald-400: 4 120 87;
+  --emerald-500: 16 185 129;
+  --emerald-950: 16 185 129; /* only ever used at low opacity as a tint */
+
+  --cyan-400: 14 116 144;
+  --cyan-500: 6 182 212;
+  --cyan-800: 8 145 178;
+  --cyan-950: 6 182 212;
 }
 
 html {
@@ -31,8 +89,8 @@ html {
 }
 
 body {
-  background-color: var(--background);
-  color: var(--foreground);
+  background-color: rgb(var(--background));
+  color: rgb(var(--foreground));
   font-family: var(--font-sans);
   overflow-x: hidden;
   transition: background-color 0.2s ease, color 0.2s ease;
@@ -55,7 +113,7 @@ body {
 }
 
 ::-webkit-scrollbar-track {
-  background: var(--background);
+  background: rgb(var(--background));
 }
 
 ::-webkit-scrollbar-thumb {
