@@ -42,7 +42,7 @@ export function Projects() {
               Systems, Full-Stack & Data Engineering
             </h2>
             <p className="text-sm sm:text-base text-zinc-400 max-w-2xl font-normal">
-              Production-oriented software: a durable webhook queue, a disk-backed vector index, an election analytics platform over 2.08M voter records, and a rootless Android volume mixer — each with the tests or measurements that back it.
+              Production-oriented software: a durable webhook queue, a disk-backed vector index, an election analytics platform over 2.08M voter records, and a rootless Android volume mixer — each with the tests, benchmarks or build checks that back it.
             </p>
           </div>
 
@@ -53,6 +53,7 @@ export function Projects() {
                 <button
                   key={cat}
                   onClick={() => setActiveCategory(cat)}
+                  aria-pressed={activeCategory === cat}
                   className={`px-3 py-1.5 rounded-md text-xs font-mono transition-all ${
                     activeCategory === cat
                       ? "bg-zinc-800 text-emerald-400 font-semibold border border-zinc-700/80 shadow-sm"
@@ -144,7 +145,7 @@ export function Projects() {
                     )}
 
                     {/* Live Demo */}
-                    {project.liveUrl && project.liveUrl !== "#" && (
+                    {project.liveUrl && (
                       <a
                         href={project.liveUrl}
                         target="_blank"

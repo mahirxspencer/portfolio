@@ -22,6 +22,8 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
   const closeRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
+    const previouslyFocused =
+      document.activeElement instanceof HTMLElement ? document.activeElement : null;
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") onClose();
     };
@@ -33,6 +35,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
     return () => {
       document.body.style.overflow = "auto";
       window.removeEventListener("keydown", handleKeyDown);
+      if (project) previouslyFocused?.focus();
     };
   }, [project, onClose]);
 
@@ -180,7 +183,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
             )}
 
             {/* Live Demo Button */}
-            {project.liveUrl && project.liveUrl !== "#" && (
+            {project.liveUrl && (
               <a
                 href={project.liveUrl}
                 target="_blank"

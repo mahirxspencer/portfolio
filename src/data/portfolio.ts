@@ -333,12 +333,12 @@ export const portfolioData: PortfolioData = {
         "Full-stack election administration dashboard over 2,076,913 voter records and 105,676 census-block bubbles",
       category: "Full-Stack",
       categories: ["Full-Stack"],
-      date: "Jun 2026 – Dec 2026",
+      date: "2026",
       status: "Completed",
       summary:
         "A Spring Boot and MongoDB API with a React/Vite frontend for EAVS election administration data: equipment quality, mail and provisional rejections, voter registration by county, CVAP comparisons, felony policy, and a state choropleth with a census-block bubble overlay. It runs against a local database; there is no public instance.",
       highlights: [
-        "Serves a 2,076,913-voter extract: both expensive views are computed once at startup and then answered in about 5 ms, down from 3.8 s on every request.",
+        "Serves a 2,076,913-voter extract: the county view is warmed at startup and answered in about 5 ms, down from 3.8 s on every request, and the bubble series is warmed at the same time and bounded by its 2.1 MB payload.",
         "Three MongoDB indexes carry the hot endpoints: counting one county's voters falls from 2,412 ms to 15 ms, and the 105,676-key bubble grouping becomes a covered distinct scan instead of a 3.6 s collection scan.",
         "Sends the bubble overlay as three parallel arrays (2.1 MB, 0.7 MB gzipped) instead of one object per point (10.9 MB).",
         "Ships a two-stage Docker image that runs as an unprivileged user, with a health probe that reports the database state instead of only liveness.",
