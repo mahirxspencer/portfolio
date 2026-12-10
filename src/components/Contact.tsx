@@ -171,7 +171,7 @@ export function Contact() {
         <div className="mt-8 p-4 rounded-lg border border-zinc-800/80 bg-background-card flex flex-col sm:flex-row items-center justify-between gap-3 text-xs font-mono text-zinc-400">
           <div className="flex items-center gap-2">
             <ShieldCheck className="w-4 h-4 text-emerald-400" />
-            <span>Privacy Guardrail: Public contact is strictly gated via email and verified profiles. No personal phone or street address published.</span>
+            <span>Privacy Guardrail: Public contact is strictly gated via email and verified profiles. This page lists no phone number or street address.</span>
           </div>
           <div className="flex items-center gap-2">
             <MapPin className="w-3.5 h-3.5 text-zinc-500" />
