@@ -15,14 +15,18 @@ import {
   ArrowUpRight
 } from "lucide-react";
 
-type CategoryFilter = "All" | "AI & Data" | "Full-Stack" | "Systems";
+type CategoryFilter = "All" | ProjectItem["category"];
 
 export function Projects() {
   const [activeCategory, setActiveCategory] = useState<CategoryFilter>("All");
   const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
   const [showLabProjects, setShowLabProjects] = useState(false);
 
-  const categories: CategoryFilter[] = ["All", "AI & Data", "Full-Stack", "Systems"];
+  const availableCategories = Array.from(
+    new Set(portfolioData.projects.flatMap((proj) => proj.categories))
+  );
+  const categories: CategoryFilter[] = ["All", ...availableCategories];
+  const labProjects = portfolioData.inProgressProjects.filter((proj) => proj.show);
 
   const filteredProjects = portfolioData.projects.filter((proj) => {
     if (activeCategory === "All") return true;
@@ -36,17 +40,18 @@ export function Projects() {
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
           <div className="space-y-2">
             <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-emerald-400">
-              <span>// 02. FEATURED PROJECTS</span>
+              <span>// 02. FEATURED PROJECT</span>
             </div>
             <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-zinc-100">
-              Systems, Applied AI & Data Engineering
+              Systems, Reliability & Backend Engineering
             </h2>
             <p className="text-sm sm:text-base text-zinc-400 max-w-2xl font-normal">
-              Production-oriented software: low-level C network concurrency, 2.5M-record geospatial ETL, leak-free financial ML pipelines, and full-stack systems.
+              Production-oriented backend work: a durable webhook delivery engine with leased claims, HMAC signing, a dead-letter queue, and a throughput ceiling measured rather than claimed.
             </p>
           </div>
 
-          {/* Category Filter Tabs */}
+          {/* Category Filter Tabs (rendered only when more than one category exists) */}
+          {availableCategories.length > 1 && (
           <div className="flex flex-wrap items-center gap-1.5 p-1 rounded-lg border border-zinc-800 bg-background-card shrink-0 self-start md:self-end">
             {categories.map((cat) => (
               <button
@@ -62,10 +67,11 @@ export function Projects() {
               </button>
             ))}
           </div>
+          )}
         </div>
 
         {/* Project Cards Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div className={`grid grid-cols-1 gap-6 ${filteredProjects.length === 1 ? "max-w-3xl" : "md:grid-cols-2"}`}>
           {filteredProjects.map((project) => (
             <div
               key={project.id}
@@ -128,7 +134,7 @@ export function Projects() {
                 <div className="flex items-center justify-between pt-2">
                   <div className="flex items-center gap-2">
                     {/* GitHub Repo */}
-                    {project.githubUrl && project.githubUrl !== "#" ? (
+                    {project.githubUrl && (
                       <a
                         href={project.githubUrl}
                         target="_blank"
@@ -139,14 +145,6 @@ export function Projects() {
                         <Github className="w-3.5 h-3.5" />
                         <span>Code</span>
                       </a>
-                    ) : (
-                      <span 
-                        className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-zinc-900 text-zinc-400 text-xs font-mono border border-zinc-800 cursor-help"
-                        title="Repository link can be updated in src/data/portfolio.ts"
-                      >
-                        <Github className="w-3.5 h-3.5" />
-                        <span>Repo (Config)</span>
-                      </span>
                     )}
 
                     {/* Live Demo */}
@@ -178,6 +176,7 @@ export function Projects() {
         </div>
 
         {/* Engineering Lab & Upcoming Projects Toggle */}
+        {labProjects.length > 0 && (
         <div className="mt-12 pt-8 border-t border-zinc-800/60">
           <div className="flex items-center justify-between flex-wrap gap-4">
             <div className="flex items-center gap-2">
@@ -191,13 +190,13 @@ export function Projects() {
               onClick={() => setShowLabProjects(!showLabProjects)}
               className="text-xs font-mono text-zinc-400 hover:text-zinc-200 px-3 py-1.5 rounded border border-zinc-800 bg-background-card transition-colors"
             >
-              {showLabProjects ? "Hide Lab Prototypes" : "View Lab Prototypes (3)"}
+              {showLabProjects ? "Hide Lab Prototypes" : `View Lab Prototypes (${labProjects.length})`}
             </button>
           </div>
 
           {showLabProjects && (
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mt-6 animate-in fade-in duration-200">
-              {portfolioData.inProgressProjects.map((labProj) => (
+              {labProjects.map((labProj) => (
                 <div
                   key={labProj.id}
                   className="p-5 rounded-lg border border-zinc-800/80 bg-background-card space-y-3"
@@ -232,6 +231,7 @@ export function Projects() {
             </div>
           )}
         </div>
+        )}
       </div>
 
       {/* Deep Dive Architecture Modal */}

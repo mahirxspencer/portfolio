@@ -146,7 +146,7 @@ export function Contact() {
                 GitHub Repositories
               </h3>
               <p className="text-xs text-zinc-400">
-                Review source code for C sockets, LLaMA-2 fine-tuning, and full-stack systems.
+                Review source code for a durable webhook queue, a disk-backed vector index, and applied ML studies.
               </p>
             </div>
 

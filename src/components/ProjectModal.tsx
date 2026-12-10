@@ -161,7 +161,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
         <div className="border-t border-zinc-800/80 pt-4 flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-3">
             {/* GitHub Button */}
-            {project.githubUrl && project.githubUrl !== "#" ? (
+            {project.githubUrl && (
               <a
                 href={project.githubUrl}
                 target="_blank"
@@ -171,11 +171,6 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
                 <Github className="w-4 h-4" />
                 <span>View Source Code</span>
               </a>
-            ) : (
-              <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-md bg-zinc-900 border border-zinc-800 text-zinc-400 text-xs font-mono">
-                <Github className="w-3.5 h-3.5" />
-                <span>Repo Link Configurable in portfolio.ts</span>
-              </div>
             )}
 
             {/* Live Demo Button */}

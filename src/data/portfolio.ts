@@ -119,7 +119,7 @@ export const portfolioData: PortfolioData = {
     badge: "Available for High-Impact Engineering Roles",
     headline: "Software Engineer & Applied AI Developer",
     subheadline:
-      "Computer Science & Applied Mathematics graduate (Magna Cum Laude, 3.78 GPA) building across the stack—from multi-threaded C network servers and 2.5M-record ETL pipelines to rapid-deployment AI systems and QLoRA fine-tuned LLMs.",
+      "Computer Science & Applied Mathematics graduate (Magna Cum Laude, 3.78 GPA) building across the stack—from durable backend services and measured systems work to applied AI systems and QLoRA fine-tuned LLMs.",
     proofPills: [
       {
         metric: "3.78 GPA",
@@ -132,9 +132,9 @@ export const portfolioData: PortfolioData = {
         context: "4-bit QLoRA with zero semantic degradation",
       },
       {
-        metric: "2.5M+ Records",
-        label: "Election & Geospatial ETL",
-        context: "3,000+ jurisdictions processed across multi-year data",
+        metric: "1,318/s",
+        label: "Queue Throughput",
+        context: "Median claim + ack with two workers, measured on SQLite",
       },
       {
         metric: "Google Code2Career",
@@ -233,150 +233,49 @@ export const portfolioData: PortfolioData = {
 
   projects: [
     {
-      id: "eavs-voter-pipeline",
-      title: "Political Voter Analysis & ETL Platform",
-      tagline: "High-volume data engineering pipeline & geospatial analytics platform processing multi-year election records",
-      category: "AI & Data",
-      categories: ["AI & Data", "Full-Stack"],
-      date: "Sep 2025 – Jan 2026",
-      status: "Completed",
-      summary:
-        "Enterprise-grade geospatial data engineering pipeline and interactive analytics dashboard processing 2.5M+ public Election Administration and Voting Survey (EAVS) records across 3,000+ jurisdictions.",
-      highlights: [
-        "Built resilient Python ETL pipelines to clean, normalize, and validate 2.5M+ public election records across 3,000+ geographic jurisdictions.",
-        "Integrated U.S. Census geospatial datasets via the Census Batch Geocoder API to map demographic metrics to regional FIPS codes.",
-        "Designed optimized, indexed MongoDB schemas to accelerate multi-year aggregation queries for voter turnout and ballot rejection metrics.",
-        "Collaborated on a React + D3.js dashboard visualizing trends through interactive choropleth maps and responsive time-series charts.",
-      ],
-      techStack: ["Python", "MongoDB", "React", "D3.js", "Census Geocoder API", "ETL Pipelines", "Pandas"],
-      // TODO: Replace '#' with your public repository link (e.g., https://github.com/mahirxspencer/eavs-voter-pipeline)
-      githubUrl: "#",
-      // TODO: Replace '#' with live demo link if deployed
-      liveUrl: "#",
-      architectureDetails: {
-        systemDesign:
-          "Multi-stage pipeline: Raw CSV ingestion -> Schema validation & normalization -> Census Batch Geocoding -> MongoDB Aggregation Layer -> Next.js / D3.js visualization engine.",
-        keyChallenge:
-          "Handling schema drift, missing geographic keys, and disparate county-level reporting across multi-year federal election surveys without data loss.",
-        engineeringDecisions: [
-          "Implemented automated anomaly detection on county turnout ratios to catch reporting errors pre-database ingestion.",
-          "Utilized compound indexing on (state_fips, year, metric_id) in MongoDB, cutting query latency from ~1.8s down to <65ms.",
-          "Engineered client-side TopoJSON rendering in D3.js with SVG zoom/pan controls to maintain 60 FPS interactions on dense geographic maps.",
-        ],
-        metricsOrBenchmarks: [
-          "2,500,000+ validated records",
-          "3,000+ U.S. county jurisdictions indexed",
-          "<65ms MongoDB query response time with compound indices",
-        ],
-      },
-    },
-    {
-      id: "financial-ml-pipeline",
-      title: "Market Trend & Financial Time-Series ML Pipeline",
-      tagline: "Leak-free directional movement classification engine and containerized quantitative dashboard",
-      category: "AI & Data",
-      categories: ["AI & Data"],
-      date: "May 2025 – Jun 2025",
-      status: "Completed",
-      summary:
-        "Production-grade, leak-free machine learning classification pipeline predicting next-day equity directional movements with rigorous expanding-window cross-validation and Dockerized Streamlit deployment.",
-      highlights: [
-        "Analyzed 5+ years of historical OHLCV market data and engineered 10+ quantitative indicators (RSI, MACD, moving averages, momentum signals, rolling volatility).",
-        "Enforced strict chronological train/test splits and expanding-window cross-validation to eliminate look-ahead bias and data leakage.",
-        "Tuned and benchmarked Logistic Regression, Random Forest, and Gradient Boosting models via ROC-AUC, F1-score, and precision/recall trade-offs.",
-        "Containerized the inference workflow in Docker and deployed an interactive Streamlit dashboard for real-time model evaluation.",
-      ],
-      techStack: ["Python", "scikit-learn", "pandas", "NumPy", "Docker", "Streamlit", "Quantitative Finance"],
-      // TODO: Replace '#' with your public repository link (e.g., https://github.com/mahirxspencer/financial-ml-pipeline)
-      githubUrl: "#",
-      liveUrl: "#",
-      architectureDetails: {
-        systemDesign:
-          "Time-series ingestion -> Chronological feature store -> Rolling window transformer -> Ensemble classifier -> Dockerized inference microservice.",
-        keyChallenge:
-          "Preventing subtle look-ahead bias and survivorship bias common in financial feature engineering (e.g., standardizing across the entire dataset instead of strictly historical windows).",
-        engineeringDecisions: [
-          "Built custom scikit-learn TimeSeriesSplit pipelines where feature normalization parameters (mean/std) were fit exclusively on train windows.",
-          "Engineered volatility-adjusted momentum indicators that prevent false positives during high-kurtosis market regimes.",
-          "Packaged runtime into a lightweight 180MB alpine-based Docker image for isolated, reproducible backtesting.",
-        ],
-        metricsOrBenchmarks: [
-          "5+ years of daily OHLCV equity bars",
-          "10+ engineered quantitative alpha signals",
-          "Strict 0% look-ahead bias verified by temporal isolation unit tests",
-        ],
-      },
-    },
-    {
-      id: "tcp-game-server",
-      title: "Multi-Threaded TCP Game Server",
-      tagline: "High-performance POSIX C network server with custom binary packet protocol and zero-leak memory audit",
+      id: "relay",
+      title: "Relay — Durable Webhook Delivery Engine",
+      tagline:
+        "At-least-once webhook delivery on one SQLite file: leased claims, HMAC signing, and a throughput ceiling measured rather than claimed",
       category: "Systems",
       categories: ["Systems"],
-      date: "May 2025 – Jun 2025",
-      status: "Completed",
+      date: "Dec 2026 – Present",
+      status: "Active",
       summary:
-        "Low-level concurrent network engine engineered from scratch in ANSI C, featuring custom framed binary protocol, thread-per-client POSIX architecture, and strict Valgrind memory leak verification.",
+        "A single-node delivery queue between an application and somebody else's HTTP endpoint: idempotent enqueue, fenced leases, full-jitter retries, a dead-letter queue, HMAC-SHA256 signing, and bounded backpressure — backed by 79 tests and a green CI matrix on Python 3.11–3.14.",
       highlights: [
-        "Built a real-time TCP game server in C implementing a custom binary/packet protocol for low-latency client-server communication.",
-        "Engineered a thread-per-client concurrency architecture using POSIX Threads (pthreads) and synchronized shared game state via fine-grained mutex locks.",
-        "Stress-tested concurrent connections and audited with Valgrind and GDB to verify zero memory leaks and zero file descriptor leaks.",
-        "Designed clean shutdown signal handlers (SIGINT/SIGTERM) ensuring graceful socket closures, pthread joining, and resource reclamation.",
+        "Enqueue is exactly once per idempotency key: the check and the insert share one BEGIN IMMEDIATE transaction, a unique partial index is the backstop, and a repeat with a different body returns 409 instead of silently discarding it.",
+        "Claims are leased, not locked: two partial indexes keep the pending and expired-lease branches index-ordered with no temp B-tree sort, so two workers cannot claim the same row.",
+        "Crash safety is proved with a real killed process: the worker is terminated mid-request, its lease lapses, another worker reclaims the delivery as attempt 2, and nothing is lost.",
+        "Every request carries an HMAC-SHA256 signature over timestamp.body, and redirects are refused so a signed payload cannot be forwarded to an unregistered host.",
+        "The throughput ceiling is measured, not assumed: two to four workers peak near 1,320–1,340 deliveries/s claim + ack, while fifty workers fall to 156/s because SQLite serializes writers.",
       ],
-      techStack: ["C", "POSIX Threads", "TCP/IP Sockets", "Linux (Ubuntu)", "Valgrind", "GDB", "Make"],
-      // TODO: Replace '#' with your public repository link (e.g., https://github.com/mahirxspencer/tcp-game-server)
-      githubUrl: "#",
+      techStack: [
+        "Python",
+        "FastAPI",
+        "SQLite (WAL)",
+        "HMAC-SHA256",
+        "pytest",
+        "Prometheus",
+        "GitHub Actions",
+      ],
+      githubUrl: "https://github.com/mahirxspencer/relay",
       architectureDetails: {
         systemDesign:
-          "Master listener thread -> Accept socket loop -> Worker thread pool / thread-per-client with pthread_create -> Thread-safe state synchronization -> Non-blocking I/O.",
+          "Producer -> POST /v1/events (FastAPI) -> event plus one delivery row per subscriber in a single transaction -> worker claims a leased batch -> signed HTTP POST -> ack/nack -> delivered, retried with backoff, or parked in the dead-letter queue.",
         keyChallenge:
-          "Preventing race conditions on global game state (player coordinates, scoreboard, session state) while avoiding mutex lock contention under high concurrent client packet rates.",
+          "SQLite has one writer, so every claim and ack is a serialized write transaction, and the first single-statement claim query sorted its entire candidate set with a temp B-tree on every poll — concurrency made the queue slower, not faster.",
         engineeringDecisions: [
-          "Separated global read-heavy state from per-client write state using read-write locks (`pthread_rwlock_t`), minimizing lock blocking during client broadcasts.",
-          "Implemented deterministic packet framing with length-prefixed headers and CRC checksums to prevent TCP stream fragmentation errors.",
-          "Rigorous Valgrind Memcheck and Helgrind test suites executed under 100+ simulated concurrent client bots to guarantee zero memory leaks and zero race conditions.",
+          "Split claiming into two statements inside one BEGIN IMMEDIATE, each matching a partial index whose column order follows its WHERE prefix and ORDER BY; an EXPLAIN QUERY PLAN test fails if a later edit restores the sort.",
+          "Count attempts at claim time, not on failure, so a worker that dies mid-request cannot hand out an infinite retry budget.",
+          "Fence renew, ack and nack on (lease_owner, generation, attempt_count), so a worker that returns after its lease was stolen cannot overwrite the new owner's outcome.",
+          "Classify failures instead of retrying everything: 408, 425, 429, 5xx and network errors back off with full jitter, other 4xx go straight to the dead-letter queue, and 3xx redirects are refused.",
+          "Denormalise endpoint_active onto deliveries, so a paused subscriber neither needs a join in the claim query nor lets its backlog fill the backpressure ceiling.",
         ],
         metricsOrBenchmarks: [
-          "0 Valgrind memory leaks detected (clean heap block check)",
-          "0 file descriptor leaks on client disconnects",
-          "Sub-millisecond packet round-trip dispatch latency in C",
-        ],
-      },
-    },
-    {
-      id: "reddit-style-forum",
-      title: "Reddit-Style Forum Web Platform",
-      tagline: "Full-stack community discussion system with linear-time nested comment threading and Jest test suite",
-      category: "Full-Stack",
-      categories: ["Full-Stack"],
-      date: "Sep 2024 – Jan 2025",
-      status: "Completed",
-      summary:
-        "Scalable social discussion web platform engineered with React, Node.js, Express, and MongoDB, featuring an optimized linear-time comment-tree recursion algorithm and comprehensive integration testing.",
-      highlights: [
-        "Engineered REST API endpoints and structured MongoDB document schemas for communities, posts, votes, and nested comment trees.",
-        "Designed an optimized linear-time comment-threading and pagination algorithm, eliminating nested database query bottlenecks for deep discussion trees.",
-        "Wrote comprehensive unit and integration tests using Jest and React Testing Library, reducing code regressions by 30%.",
-        "Implemented secure JWT authentication, session handling, upvoting algorithms, and sub-community routing.",
-      ],
-      techStack: ["React", "Node.js", "Express", "MongoDB", "Jest", "React Testing Library", "REST APIs", "Tailwind CSS"],
-      // TODO: Replace '#' with your public repository link (e.g., https://github.com/mahirxspencer/reddit-style-forum)
-      githubUrl: "#",
-      liveUrl: "#",
-      architectureDetails: {
-        systemDesign:
-          "React Single Page Application -> Express REST API -> MongoDB Atlas -> JWT Session Validation -> Linear tree builder algorithm.",
-        keyChallenge:
-          "Naively fetching nested comments via recursive database queries produces an O(N) database round-trip disaster. The system needed flat retrieval with in-memory graph reconstruction.",
-        engineeringDecisions: [
-          "Stored comment records with parentId references; queried all post comments in a single indexed query and reconstructed the tree in O(C) memory using a hash map.",
-          "Utilized optimistic UI updates for upvoting and bookmarking, delivering instant client feedback while queueing backend sync.",
-          "Integrated 45+ Jest unit and end-to-end integration tests covering edge cases: orphaned comments, circular mentions, and auth token expiration.",
-        ],
-        metricsOrBenchmarks: [
-          "O(N) single-pass comment tree reconstruction",
-          "30% reduction in regression incidents through Jest/RTL coverage",
-          "<100ms API response time across community feeds",
+          "~1,318 deliveries/s median claim + ack with 2 workers, 1,338/s with 4 (2,000-event bursts, Windows 11, 8 vCPU)",
+          "224 deliveries/s end to end over loopback HTTP, p95 4–17 ms, 1,000/1,000 delivered with exactly 1,000 attempts",
+          "79 tests green on Python 3.11–3.14 in CI",
         ],
       },
     },
@@ -392,7 +291,7 @@ export const portfolioData: PortfolioData = {
       techStack: ["Python", "Markov Chains", "StatsBomb Data", "NumPy", "Matplotlib"],
       description:
         "Bilinear spatial grid discretization of soccer pitches to calculate transition probability matrices and Expected Threat (xT) values from open-play event streams.",
-      show: false, // Set to true to display in the Engineering Lab section
+      show: true,
       githubUrl: "#",
     },
     {
@@ -403,7 +302,7 @@ export const portfolioData: PortfolioData = {
       techStack: ["Python", "TypeScript", "Stochastic Simulation", "NumPy"],
       description:
         "Simulates multi-decade wealth paths comparing NYC co-ops/condos vs. Long Island single-family homes under SALT deduction caps, property tax variance, and stochastic interest-rate paths.",
-      show: false, // Set to true to display in the Engineering Lab section
+      show: true,
       githubUrl: "#",
     },
     {
@@ -414,7 +313,7 @@ export const portfolioData: PortfolioData = {
       techStack: ["C++ / Python", "BM25", "HNSW", "Vector Embeddings", "Reciprocal Rank Fusion"],
       description:
         "Implements inverted index lexical scoring with Hierarchical Navigable Small World (HNSW) graph indexing and reciprocal rank fusion for sub-10ms hybrid search.",
-      show: false, // Set to true to display in the Engineering Lab section
+      show: true,
       githubUrl: "#",
     },
   ],
@@ -533,9 +432,9 @@ export const portfolioData: PortfolioData = {
       help: "Available commands: bio, stack, metrics, contact, projects, gpa, clear",
       bio: "Md Mahir Hossain | SDE, Applied AI & Data Engineer | Magna Cum Laude BS CS & Applied Math (3.78 GPA) | Denver, CO & NYC",
       stack: "C, Python, TypeScript, React, Next.js, Node, MongoDB, SQL, Docker, LLaMA-2 QLoRA, POSIX Threads, Valgrind",
-      metrics: "3.78 GPA • 8/8 Dean's List • 75% VRAM Reduction (QLoRA) • 2.5M+ Record ETL • 0 Valgrind Leaks in C Server",
+      metrics: "3.78 GPA • 8/8 Dean's List • 75% VRAM Reduction (QLoRA) • 1,318/s Queue Throughput • 79 Tests Passing",
       contact: "Email: mahirusa03@gmail.com | LinkedIn: linkedin.com/in/mahirhossain | GitHub: github.com/mahirxspencer",
-      projects: "1) Voter Analysis ETL (2.5M records) 2) Financial Time-Series ML 3) Multi-Threaded TCP C Server 4) Reddit Forum",
+      projects: "1) Relay — durable webhook delivery (SQLite, HMAC, dead-letter queue, measured throughput)",
       gpa: "3.78 / 4.00 | Magna Cum Laude | Dean's List 8/8 semesters | Stony Brook University",
     },
   },

@@ -8,7 +8,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: "Md Mahir Hossain | Software & Applied AI Engineer",
   description:
-    "Engineering portfolio of Md Mahir Hossain (Denver, CO / NYC). Software Development Engineer, Applied AI Developer, and Data Engineer specializing in low-level systems (C, POSIX), 2.5M+ record ETL pipelines, and QLoRA LLM fine-tuning.",
+    "Engineering portfolio of Md Mahir Hossain (Denver, CO / NYC). Software Development Engineer, Applied AI Developer, and Data Engineer specializing in durable backend systems, delivery queues, and QLoRA LLM fine-tuning.",
   keywords: [
     "Md Mahir Hossain",
     "Mahir Hossain",
@@ -19,7 +19,7 @@ export const metadata: Metadata = {
     "C POSIX",
     "LLaMA-2 Fine-Tuning",
     "QLoRA",
-    "ETL Pipeline",
+    "Webhook Delivery",
     "Stony Brook University",
     "Denver",
   ],

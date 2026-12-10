@@ -1,6 +1,6 @@
 # Md Mahir Hossain — Personal Engineering Portfolio
 
-A sleek, fast, production-grade engineering portfolio for **Md Mahir Hossain** (Software Development Engineer, Applied AI Developer, and Data Engineer), architected to showcase deep systems mastery (C/POSIX, Valgrind, concurrent TCP engines), production data pipelines (2.5M+ records, geospatial ETL), and applied AI/ML rigor (7B LLaMA-2 4-bit QLoRA fine-tuning, leak-free financial time-series classification).
+A sleek, fast, production-grade engineering portfolio for **Md Mahir Hossain** (Software Development Engineer, Applied AI Developer, and Data Engineer), architected to showcase durable backend engineering ([Relay](https://github.com/mahirxspencer/relay): at-least-once webhook delivery, leased claims, measured throughput), low-level work, and applied AI/ML (7B LLaMA-2 4-bit QLoRA fine-tuning).
 
 ---
 
@@ -47,7 +47,7 @@ All portfolio content, toggles, projects, experiences, and links are strictly ce
    - Toggle any role with `show: true` or `show: false`
    - *KPMG compliance notice:* Job title is strictly listed as `Software Development Engineer (Engineer, Development)`. Never use "Founding Engineer". Bullets are 100% non-confidential.
 4. **Project Links:**
-   - Search for `// TODO:` in `src/data/portfolio.ts` to replace placeholder `#` URLs with your actual GitHub repository and live deployment links.
+   - The featured project links to [github.com/mahirxspencer/relay](https://github.com/mahirxspencer/relay). Engineering Lab entries keep placeholder `#` URLs until those repos ship.
 5. **Engineering Lab / Upcoming Projects:**
    - Flip `show: true` on in-progress projects (e.g. Expected Threat spatial engine, NYC Monte Carlo simulator, BM25+HNSW search engine) when ready to showcase.
 
