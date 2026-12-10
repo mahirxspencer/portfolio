@@ -68,7 +68,7 @@ export function Projects() {
         </div>
 
         {/* Project Cards Grid */}
-        <div className={`grid grid-cols-1 gap-6 ${filteredProjects.length === 1 ? "max-w-3xl mx-auto" : "md:grid-cols-2"}`}>
+        <div className={`grid grid-cols-1 gap-6 ${portfolioData.projects.length === 1 ? "max-w-3xl mx-auto" : "md:grid-cols-2"}`}>
           {filteredProjects.map((project) => (
             <div
               key={project.id}
