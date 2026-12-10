@@ -279,6 +279,147 @@ export const portfolioData: PortfolioData = {
         ],
       },
     },
+    {
+      id: "disk-ivfpq",
+      title: "disk-ivfpq — Disk-Backed Vector Search",
+      tagline:
+        "IVF-PQ approximate nearest-neighbour search in C++20 inside a fixed memory budget",
+      category: "Systems",
+      categories: ["Systems"],
+      date: "Dec 2026",
+      status: "Completed",
+      summary:
+        "A C++20 vector index that searches a million 128-dimension embeddings from disk inside a fixed memory budget: a cluster-major packed index, pread and mmap backends over one cache, AVX2 kernels, and a numpy oracle that checks the arithmetic bit for bit.",
+      highlights: [
+        "Packs a 1M x 128 corpus (488 MB of FP32) into a 35.4 MB index, then searches it inside a 20 MiB budget where the cache is smaller than the index, so eviction is required rather than avoided.",
+        "Two out-of-core backends, pread with an LRU cache and mmap, share one entry table and one eviction loop, and stay bit-identical to the resident path on all six search identity keys.",
+        "A numpy oracle recomputes ADC with the same FP32 accumulation order and (distance, id) tie-break, so the C++ recall must match at every swept nprobe, not just at the endpoints.",
+        "AVX2 kernels are bit-identical to scalar on every backend and thread count; four query workers finish under 0.75x of one worker's wall time.",
+        "The exact FP32 baseline peaks at 494 MB, which shows what the 20 MiB budget protects against.",
+      ],
+      techStack: [
+        "C++20",
+        "AVX2 / SIMD",
+        "CMake",
+        "POSIX pread / mmap",
+        "IVF-PQ",
+        "numpy oracle",
+        "GitHub Actions",
+      ],
+      githubUrl: "https://github.com/mahirxspencer/disk-ivfpq",
+      architectureDetails: {
+        systemDesign:
+          "FP32 corpus -> deterministic IVF and PQ trainer -> cluster-major packed index with page-aligned posting lists -> query LUT and asymmetric distance scan through a cache-backed reader -> top-k by (distance, id).",
+        keyChallenge:
+          "Search millions of vectors without loading the corpus: every posting list lives on disk, the cache is smaller than the index, and the working set must be decided before any payload is read.",
+        engineeringDecisions: [
+          "Validate the structure, decide the budget from the headers, then read the payload once; an impossible budget is refused before a single posting list is touched.",
+          "Give both backends one cache with a shared pin set and eviction loop, while pread copies into a slot and mmap maps a block extent.",
+          "Keep the kernels identical by construction: each lane keeps one vector's sequential FP32 sum, and per-lane top-k leaves merge in (distance, id) order.",
+          "Check recall against a numpy oracle at every nprobe, so a wrong value at one operating point cannot hide behind correct endpoints.",
+        ],
+        metricsOrBenchmarks: [
+          "35.4 MB index for 1M x 128 vectors, 14.5x smaller than the 488 MB FP32 corpus",
+          "20 MiB budget at 1M with a 35.37 MB index, so the cache must evict",
+          "20,249 QPS at nprobe 1 with 0.617 Recall@10 on the 100k corpus, against 104 QPS for the exact scan",
+          "494 MB peak for the exact FP32 baseline",
+        ],
+      },
+    },
+    {
+      id: "election-access-visualizer",
+      title: "Election Access Visualizer",
+      tagline:
+        "Full-stack election administration dashboard over 2,076,913 voter records and 105,676 census-block bubbles",
+      category: "Full-Stack",
+      categories: ["Full-Stack"],
+      date: "Jun 2026 – Dec 2026",
+      status: "Completed",
+      summary:
+        "A Spring Boot and MongoDB API with a React/Vite frontend for EAVS election administration data: equipment quality, mail and provisional rejections, voter registration by county, CVAP comparisons, felony policy, and a state choropleth with a census-block bubble overlay. It runs against a local database; there is no public instance.",
+      highlights: [
+        "Serves a 2,076,913-voter extract: both expensive views are computed once at startup and then answered in about 5 ms, down from 3.8 s on every request.",
+        "Three MongoDB indexes carry the hot endpoints: counting one county's voters falls from 2,412 ms to 15 ms, and the 105,676-key bubble grouping becomes a covered distinct scan instead of a 3.6 s collection scan.",
+        "Sends the bubble overlay as three parallel arrays (2.1 MB, 0.7 MB gzipped) instead of one object per point (10.9 MB).",
+        "Ships a two-stage Docker image that runs as an unprivileged user, with a health probe that reports the database state instead of only liveness.",
+        "28 backend tests and 16 frontend tests run without a MongoDB instance.",
+      ],
+      techStack: [
+        "Java 21",
+        "Spring Boot",
+        "MongoDB",
+        "React",
+        "Vite",
+        "Leaflet",
+        "D3.js",
+        "Docker",
+      ],
+      githubUrl: "https://github.com/mahirxspencer/election-access-visualizer",
+      architectureDetails: {
+        systemDesign:
+          "React/Vite SPA -> Spring Boot REST API -> MongoDB collections (EAVS, voters, felony policy, CVAP) -> in-process warmed views (county aggregates, census-block bubble series) -> Leaflet and D3 maps, tables and filters.",
+        keyChallenge:
+          "The voter extract is static but large: grouping those voters per request cost about 3.8 s, and unindexed county lookups took 2.4 s, while a state page needs both on first paint.",
+        engineeringDecisions: [
+          "Warm both expensive views once per process on a daemon thread, each behind its own lock, so the first visitor does not pay for the scans and startup is not delayed.",
+          "Add a county_party compound index, cutting a county count from 2,412 ms to 15 ms and the paged name list from 725 ms to about 16 ms.",
+          "Send bubble points as three parallel typed arrays with five-decimal coordinates, cutting the payload from 10.9 MB to 2.1 MB.",
+          "Report database state in the health endpoint and set a 2 s server-selection timeout, so an unreachable MongoDB fails fast instead of hanging every endpoint.",
+        ],
+        metricsOrBenchmarks: [
+          "2,076,913 voter records, 105,676 census-block bubbles and 3,221 county boundaries",
+          "County view about 5 ms after warm-up, down from 3.8 s per request",
+          "County voter count 2,412 ms -> 15 ms with the county_party index",
+          "28 backend tests and 16 frontend tests",
+        ],
+      },
+    },
+    {
+      id: "pixel-volume-mixer",
+      title: "PixelVolumeMixer — Rootless Android Mixer",
+      tagline:
+        "Per-app media volume control and a non-pausing floating mixer on Android, without root",
+      category: "Systems",
+      categories: ["Systems"],
+      date: "Nov 2026 – Present",
+      status: "Active",
+      summary:
+        "A Kotlin and Jetpack Compose app for Pixel that mixes per-app playback volume through Shizuku: a shell-UID service owns the hidden audio API, a versioned AIDL contract carries the calls, and a WindowManager overlay gives a quick mixer that never pauses the app underneath.",
+      highlights: [
+        "Controls per-app playback by calling PlayerProxy.setVolume() from a shell-UID Shizuku service, instead of changing stream volumes: unprivileged playback configs come back with uid -1.",
+        "Exposes the privileged service through an AIDL contract with 11 transactions and a callback list, and re-applies saved presets when a player starts or restarts.",
+        "Hosts an edge pill and quick-mixer card as WindowManager windows with FLAG_NOT_FOCUSABLE, so Chrome and YouTube stay RESUMED while the overlay is open.",
+        "Bypasses audio focus per app with cmd appops; turning overlap off restores allow, not default, because Android 16 treats a stored default as a denied focus request.",
+        "Keeps the mixer alive in a specialUse foreground service and stores presets in DataStore.",
+      ],
+      techStack: [
+        "Kotlin",
+        "Jetpack Compose",
+        "Material 3",
+        "Shizuku",
+        "AIDL / Binder",
+        "DataStore",
+        "Gradle",
+      ],
+      githubUrl: "https://github.com/mahirxspencer/PixelVolumeMixer",
+      architectureDetails: {
+        systemDesign:
+          "Compose UI -> VolumeMixerManager -> Shizuku bindUserService -> VolumeUserService (shell UID 2000) -> AudioPlaybackConfiguration and PlayerProxy reflection -> per-app volume. A foreground service hosts the overlay and keeps the binder alive.",
+        keyChallenge:
+          "Android has no public per-app volume API: unprivileged playback configs are anonymised, and the first overlay design, a translucent Activity, paused the app underneath and stopped video playback.",
+        engineeringDecisions: [
+          "Keep every hidden-API call inside the shell-UID service and pass only plain data over AIDL, so the app process never needs the exemption.",
+          "Build the overlay from WindowManager windows with FLAG_NOT_FOCUSABLE and FLAG_NOT_TOUCH_MODAL, after the Activity approach was measured to pause Chrome.",
+          "Guard the master slider with a generation counter, so a slow binder read cannot overwrite a value the user just dragged.",
+          "Remember every focus-bypass request in DataStore, so an app removed while the service was down is repaired on the next connect.",
+        ],
+        metricsOrBenchmarks: [
+          "11 AIDL transactions plus a RemoteCallbackList",
+          "assembleDebug and lintDebug pass; the overlay pill is verified on a Pixel 9",
+          "minSdk 29, targetSdk 35, Kotlin 2.2 with Compose and Material 3",
+        ],
+      },
+    },
   ],
 
   // Optional "Upcoming / Engineering Lab" Projects (shown while show is true)
@@ -324,6 +465,8 @@ export const portfolioData: PortfolioData = {
       skills: [
         { name: "Python", tag: "Primary" },
         { name: "Java", tag: "Core" },
+        { name: "Kotlin", tag: "Android" },
+        { name: "C++20", tag: "Systems" },
         { name: "JavaScript", tag: "Web" },
         { name: "TypeScript", tag: "Web" },
         { name: "C", tag: "Systems" },
@@ -375,6 +518,9 @@ export const portfolioData: PortfolioData = {
         { name: "TCP/IP Sockets", tag: "Networking" },
         { name: "Valgrind", tag: "Memory Audit" },
         { name: "GDB", tag: "Debugging" },
+        { name: "AVX2 / SIMD", tag: "Performance" },
+        { name: "CMake", tag: "Build" },
+        { name: "AIDL / Binder", tag: "Android" },
         { name: "Git / GitHub", tag: "VCS" },
         { name: "Jest", tag: "Testing" },
         { name: "React Testing Library", tag: "Testing" },
@@ -440,7 +586,7 @@ export const portfolioData: PortfolioData = {
       stack: "Python, C, TypeScript, React, Next.js, FastAPI, SQLite, PostgreSQL, Docker, HMAC-SHA256, pytest, LLaMA-2 QLoRA, POSIX Threads",
       metrics: "3.78 GPA • 8/8 Dean's List • 75% VRAM Reduction (QLoRA) • 1,318/s Queue Throughput • 79 Tests Passing",
       contact: "Email: mahirusa03@gmail.com | LinkedIn: linkedin.com/in/mahirhossain | GitHub: github.com/mahirxspencer",
-      projects: "1) Relay — durable webhook delivery (SQLite, HMAC, dead-letter queue, measured throughput)",
+      projects: "1) Relay — durable webhook delivery 2) disk-ivfpq — disk-backed vector search 3) Election Access Visualizer 4) PixelVolumeMixer — Android per-app mixer",
       gpa: "3.78 / 4.00 | Magna Cum Laude | Dean's List 8/8 semesters | Stony Brook University",
     },
   },

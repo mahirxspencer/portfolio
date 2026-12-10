@@ -146,7 +146,7 @@ export function Contact() {
                 GitHub Repositories
               </h3>
               <p className="text-xs text-zinc-400">
-                Review source code for a durable webhook queue, a disk-backed vector index, and applied ML studies.
+                Review source code for a webhook queue, a C++ vector index, an election dashboard, and an Android mixer.
               </p>
             </div>
 

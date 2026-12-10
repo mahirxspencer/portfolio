@@ -39,10 +39,10 @@ export function Projects() {
               <span>// 02. FEATURED PROJECT</span>
             </div>
             <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-zinc-100">
-              Systems, Reliability & Backend Engineering
+              Systems, Full-Stack & Data Engineering
             </h2>
             <p className="text-sm sm:text-base text-zinc-400 max-w-2xl font-normal">
-              Production-oriented backend work: a durable webhook delivery engine with leased claims, HMAC signing, a dead-letter queue, and a throughput ceiling measured rather than claimed.
+              Production-oriented software: a durable webhook queue, a disk-backed vector index, an election analytics platform over 2.08M voter records, and a rootless Android volume mixer — each with the tests or measurements that back it.
             </p>
           </div>
 

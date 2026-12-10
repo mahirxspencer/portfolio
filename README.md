@@ -47,7 +47,7 @@ All portfolio content, toggles, projects, experiences, and links are strictly ce
    - Toggle any role with `show: true` or `show: false`
    - *KPMG compliance notice:* Job title is strictly listed as `Software Development Engineer (Engineer, Development)`. Never use "Founding Engineer". Bullets are 100% non-confidential.
 4. **Project Links:**
-   - The featured project links to [github.com/mahirxspencer/relay](https://github.com/mahirxspencer/relay). Engineering Lab entries keep placeholder `#` URLs until those repos ship.
+   - The four featured cards link to [relay](https://github.com/mahirxspencer/relay), [disk-ivfpq](https://github.com/mahirxspencer/disk-ivfpq), [election-access-visualizer](https://github.com/mahirxspencer/election-access-visualizer) and [PixelVolumeMixer](https://github.com/mahirxspencer/PixelVolumeMixer). Engineering Lab entries keep placeholder `#` URLs until those repos ship.
 5. **Engineering Lab / Upcoming Projects:**
    - Flip `show` on an Engineering Lab entry to show or hide it. The three current entries have no public repository yet.
 
