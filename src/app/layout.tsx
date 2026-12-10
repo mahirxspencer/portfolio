@@ -39,6 +39,7 @@ export const metadata: Metadata = {
     images: [
       {
         url: socialImage,
+        type: "image/png",
         width: 1200,
         height: 630,
         alt: "Md Mahir Hossain — Software Engineer & Applied AI Developer",
@@ -50,7 +51,14 @@ export const metadata: Metadata = {
     title: "Md Mahir Hossain | Software & Applied AI Engineer",
     description:
       "Computer Science & Applied Mathematics graduate building across systems, data engineering, and applied AI.",
-    images: [socialImage],
+    images: [
+      {
+        url: socialImage,
+        alt: "Md Mahir Hossain — Software Engineer & Applied AI Developer",
+        width: 1200,
+        height: 630,
+      },
+    ],
   },
   robots: {
     index: true,
