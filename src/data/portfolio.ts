@@ -30,8 +30,8 @@ export interface ProjectItem {
   highlights: string[];
   techStack: string[];
   // Links: replace '#' with your actual repository and live URLs when ready
-  githubUrl: string; // TODO: Replace '#' with repository URL (e.g., https://github.com/mahirxspencer/repo-name)
-  liveUrl?: string; // TODO: Replace '#' with live deployment URL (e.g., https://demo.mahirhossain.com)
+  githubUrl: string; // Public repository URL
+  liveUrl?: string; // Optional live deployment URL
   architectureDetails?: {
     systemDesign: string;
     keyChallenge: string;
@@ -48,7 +48,7 @@ export interface InProgressProjectItem {
   techStack: string[];
   description: string;
   show: boolean; // Set to true once pushed to GitHub to display in Engineering Lab
-  githubUrl: string; // TODO: Add repository URL when public
+  githubUrl: string; // Not rendered on the lab cards yet
 }
 
 export interface EducationItem {
@@ -281,7 +281,7 @@ export const portfolioData: PortfolioData = {
     },
   ],
 
-  // Optional "Upcoming / Engineering Lab" Projects (hidden by default until show: true is set)
+  // Optional "Upcoming / Engineering Lab" Projects (shown while show is true)
   inProgressProjects: [
     {
       id: "soccer-spatial-xt",
@@ -356,8 +356,11 @@ export const portfolioData: PortfolioData = {
         { name: "Next.js", tag: "Full-Stack" },
         { name: "Node.js", tag: "Backend" },
         { name: "Express", tag: "Backend" },
+        { name: "FastAPI", tag: "Backend" },
         { name: "Spring Boot", tag: "Backend" },
         { name: "REST APIs", tag: "Architecture" },
+        { name: "SQLite (WAL)", tag: "Database" },
+        { name: "HMAC-SHA256", tag: "Security" },
         { name: "MongoDB", tag: "NoSQL" },
         { name: "D3.js", tag: "Visualization" },
         { name: "Streamlit", tag: "Dashboarding" },
@@ -375,6 +378,9 @@ export const portfolioData: PortfolioData = {
         { name: "Git / GitHub", tag: "VCS" },
         { name: "Jest", tag: "Testing" },
         { name: "React Testing Library", tag: "Testing" },
+        { name: "pytest", tag: "Testing" },
+        { name: "Prometheus", tag: "Observability" },
+        { name: "GitHub Actions", tag: "CI/CD" },
       ],
     },
   ],
@@ -431,7 +437,7 @@ export const portfolioData: PortfolioData = {
     commands: {
       help: "Available commands: bio, stack, metrics, contact, projects, gpa, clear",
       bio: "Md Mahir Hossain | SDE, Applied AI & Data Engineer | Magna Cum Laude BS CS & Applied Math (3.78 GPA) | Denver, CO & NYC",
-      stack: "C, Python, TypeScript, React, Next.js, Node, MongoDB, SQL, Docker, LLaMA-2 QLoRA, POSIX Threads, Valgrind",
+      stack: "Python, C, TypeScript, React, Next.js, FastAPI, SQLite, PostgreSQL, Docker, HMAC-SHA256, pytest, LLaMA-2 QLoRA, POSIX Threads",
       metrics: "3.78 GPA • 8/8 Dean's List • 75% VRAM Reduction (QLoRA) • 1,318/s Queue Throughput • 79 Tests Passing",
       contact: "Email: mahirusa03@gmail.com | LinkedIn: linkedin.com/in/mahirhossain | GitHub: github.com/mahirxspencer",
       projects: "1) Relay — durable webhook delivery (SQLite, HMAC, dead-letter queue, measured throughput)",

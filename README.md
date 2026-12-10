@@ -49,7 +49,7 @@ All portfolio content, toggles, projects, experiences, and links are strictly ce
 4. **Project Links:**
    - The featured project links to [github.com/mahirxspencer/relay](https://github.com/mahirxspencer/relay). Engineering Lab entries keep placeholder `#` URLs until those repos ship.
 5. **Engineering Lab / Upcoming Projects:**
-   - Flip `show: true` on in-progress projects (e.g. Expected Threat spatial engine, NYC Monte Carlo simulator, BM25+HNSW search engine) when ready to showcase.
+   - Flip `show` on an Engineering Lab entry to show or hide it. The three current entries have no public repository yet.
 
 ---
 

@@ -1,12 +1,11 @@
 "use client";
 
-import React, { useEffect } from "react";
+import React, { useEffect, useRef } from "react";
 import { ProjectItem } from "@/data/portfolio";
 import { 
   X, 
   Github, 
   ExternalLink, 
-  Cpu, 
   CheckCircle, 
   AlertTriangle, 
   Lightbulb, 
@@ -20,6 +19,8 @@ interface ProjectModalProps {
 }
 
 export function ProjectModal({ project, onClose }: ProjectModalProps) {
+  const closeRef = useRef<HTMLButtonElement>(null);
+
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") onClose();
@@ -27,6 +28,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
     if (project) {
       document.body.style.overflow = "hidden";
       window.addEventListener("keydown", handleKeyDown);
+      closeRef.current?.focus();
     }
     return () => {
       document.body.style.overflow = "auto";
@@ -42,10 +44,14 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-black/80 backdrop-blur-sm animate-in fade-in duration-200">
       <div 
         className="relative w-full max-w-3xl max-h-[90vh] overflow-y-auto rounded-xl border border-zinc-700 bg-background-card p-6 sm:p-8 text-zinc-100 shadow-2xl space-y-6"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="project-modal-title"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Close Button */}
         <button
+          ref={closeRef}
           onClick={onClose}
           className="absolute top-5 right-5 p-2 rounded-md border border-zinc-800 text-zinc-400 hover:text-zinc-100 hover:border-zinc-600 transition-colors bg-zinc-900"
           aria-label="Close Architecture Modal"
@@ -67,7 +73,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
             </span>
           </div>
 
-          <h3 className="text-2xl sm:text-3xl font-bold tracking-tight text-zinc-100">
+          <h3 id="project-modal-title" className="text-2xl sm:text-3xl font-bold tracking-tight text-zinc-100">
             {project.title}
           </h3>
           <p className="text-sm font-mono text-zinc-400">

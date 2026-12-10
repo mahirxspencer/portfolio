@@ -4,15 +4,11 @@ import React, { useState } from "react";
 import { portfolioData, ProjectItem } from "@/data/portfolio";
 import { ProjectModal } from "./ProjectModal";
 import { 
-  FolderGit2, 
   ExternalLink, 
   Github, 
   Maximize2, 
   ChevronRight, 
-  FlaskConical, 
-  Layers,
-  Sparkles,
-  ArrowUpRight
+  FlaskConical
 } from "lucide-react";
 
 type CategoryFilter = "All" | ProjectItem["category"];
@@ -52,26 +48,26 @@ export function Projects() {
 
           {/* Category Filter Tabs (rendered only when more than one category exists) */}
           {availableCategories.length > 1 && (
-          <div className="flex flex-wrap items-center gap-1.5 p-1 rounded-lg border border-zinc-800 bg-background-card shrink-0 self-start md:self-end">
-            {categories.map((cat) => (
-              <button
-                key={cat}
-                onClick={() => setActiveCategory(cat)}
-                className={`px-3 py-1.5 rounded-md text-xs font-mono transition-all ${
-                  activeCategory === cat
-                    ? "bg-zinc-800 text-emerald-400 font-semibold border border-zinc-700/80 shadow-sm"
-                    : "text-zinc-400 hover:text-zinc-200 hover:bg-zinc-800/40"
-                }`}
-              >
-                {cat}
-              </button>
-            ))}
-          </div>
+            <div className="flex flex-wrap items-center gap-1.5 p-1 rounded-lg border border-zinc-800 bg-background-card shrink-0 self-start md:self-end">
+              {categories.map((cat) => (
+                <button
+                  key={cat}
+                  onClick={() => setActiveCategory(cat)}
+                  className={`px-3 py-1.5 rounded-md text-xs font-mono transition-all ${
+                    activeCategory === cat
+                      ? "bg-zinc-800 text-emerald-400 font-semibold border border-zinc-700/80 shadow-sm"
+                      : "text-zinc-400 hover:text-zinc-200 hover:bg-zinc-800/40"
+                  }`}
+                >
+                  {cat}
+                </button>
+              ))}
+            </div>
           )}
         </div>
 
         {/* Project Cards Grid */}
-        <div className={`grid grid-cols-1 gap-6 ${filteredProjects.length === 1 ? "max-w-3xl" : "md:grid-cols-2"}`}>
+        <div className={`grid grid-cols-1 gap-6 ${filteredProjects.length === 1 ? "max-w-3xl mx-auto" : "md:grid-cols-2"}`}>
           {filteredProjects.map((project) => (
             <div
               key={project.id}
