@@ -333,7 +333,7 @@ export const portfolioData: PortfolioData = {
         "Full-stack election administration dashboard over 2,076,913 voter records and 105,676 census-block bubbles",
       category: "Full-Stack",
       categories: ["Full-Stack"],
-      date: "Nov 25, 2026",
+      date: "Nov 25, 2025",
       status: "Completed",
       summary:
         "A Spring Boot and MongoDB API with a React/Vite frontend for EAVS election administration data: equipment quality, mail and provisional rejections, voter registration by county, CVAP comparisons, felony policy, and a state choropleth with a census-block bubble overlay. It runs against a local database; there is no public instance.",
