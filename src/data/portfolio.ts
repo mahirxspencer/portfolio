@@ -239,7 +239,7 @@ export const portfolioData: PortfolioData = {
         "At-least-once webhook delivery on one SQLite file: leased claims, HMAC signing, and a throughput ceiling measured rather than claimed",
       category: "Systems",
       categories: ["Systems"],
-      date: "Dec 2026 – Present",
+      date: "Jul 2026 – Present",
       status: "Active",
       summary:
         "A single-node delivery queue between an application and somebody else's HTTP endpoint: idempotent enqueue, fenced leases, full-jitter retries, a dead-letter queue, HMAC-SHA256 signing, and bounded backpressure — backed by 79 tests and a green CI matrix on Python 3.11–3.14.",
@@ -286,7 +286,7 @@ export const portfolioData: PortfolioData = {
         "IVF-PQ approximate nearest-neighbour search in C++20 inside a fixed memory budget",
       category: "Systems",
       categories: ["Systems"],
-      date: "Dec 2026",
+      date: "Nov 2026",
       status: "Completed",
       summary:
         "A C++20 vector index that searches a million 128-dimension embeddings from disk inside a fixed memory budget: a cluster-major packed index, pread and mmap backends over one cache, AVX2 kernels, and a numpy oracle that checks the arithmetic bit for bit.",
@@ -333,7 +333,7 @@ export const portfolioData: PortfolioData = {
         "Full-stack election administration dashboard over 2,076,913 voter records and 105,676 census-block bubbles",
       category: "Full-Stack",
       categories: ["Full-Stack"],
-      date: "2026",
+      date: "Nov 25, 2026",
       status: "Completed",
       summary:
         "A Spring Boot and MongoDB API with a React/Vite frontend for EAVS election administration data: equipment quality, mail and provisional rejections, voter registration by county, CVAP comparisons, felony policy, and a state choropleth with a census-block bubble overlay. It runs against a local database; there is no public instance.",
@@ -381,7 +381,7 @@ export const portfolioData: PortfolioData = {
         "Per-app media volume control and a non-pausing floating mixer on Android, without root",
       category: "Systems",
       categories: ["Systems"],
-      date: "Nov 2026 – Present",
+      date: "Oct 2026 – Present",
       status: "Active",
       summary:
         "A Kotlin and Jetpack Compose app for Pixel that mixes per-app playback volume through Shizuku: a shell-UID service owns the hidden audio API, a versioned AIDL contract carries the calls, and a WindowManager overlay gives a quick mixer that never pauses the app underneath.",
