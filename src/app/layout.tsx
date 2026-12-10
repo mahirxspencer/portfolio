@@ -4,7 +4,8 @@ import { ThemeProvider } from "@/components/ThemeProvider";
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://mahirhossain.com";
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
-const socialImage = `${basePath}/og.png`;
+// Absolute, because the base URL already carries the Pages subpath.
+const socialImage = new URL(`${basePath}/og.png`, siteUrl).href;
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
