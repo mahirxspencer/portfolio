@@ -3,6 +3,8 @@ import "./globals.css";
 import { ThemeProvider } from "@/components/ThemeProvider";
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://mahirhossain.com";
+const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+const socialImage = `${basePath}/og.png`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -33,12 +35,21 @@ export const metadata: Metadata = {
     description:
       "Software Development Engineer, Applied AI Developer, and Data Engineer. Computer Science & Applied Mathematics (Magna Cum Laude, 3.78 GPA).",
     siteName: "Md Mahir Hossain Engineering Portfolio",
+    images: [
+      {
+        url: socialImage,
+        width: 1200,
+        height: 630,
+        alt: "Md Mahir Hossain — Software Engineer & Applied AI Developer",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: "Md Mahir Hossain | Software & Applied AI Engineer",
     description:
       "Computer Science & Applied Mathematics graduate building across systems, data engineering, and applied AI.",
+    images: [socialImage],
   },
   robots: {
     index: true,
